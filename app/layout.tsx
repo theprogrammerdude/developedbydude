@@ -1,6 +1,5 @@
 import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
-import clsx from "clsx";
 
 import { Providers } from "./providers";
 
@@ -12,7 +11,7 @@ import Links from "@/components/links";
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
-    template: `%s - ${siteConfig.title}`,
+    template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.description,
   icons: {
@@ -21,10 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
-  ],
+  themeColor: { color: "#000000" },
 };
 
 export default function RootLayout({
@@ -33,30 +29,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html suppressHydrationWarning lang="en" className="dark">
       <head />
       <body
-        className={clsx(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
-        )}
+        className={`${fontSans.variable} min-h-screen bg-black text-gray-300 antialiased`}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <div className="relative flex flex-col h-screen">
-            <Navbar />
-            <main className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
-              {children}
-            </main>
-
-            <footer className="py-5 px-8 border-t-1 border-gray-500 ">
-              <div className="flex flex-col items-center justify-center w-full">
-                <Links />
-                <p className="text-tiny mt-2">
-                  Made with ❤️, by TheProgrammerDude
+          <Navbar />
+          <div className="min-h-screen">{children}</div>
+          <footer className="border-t border-gray-800 mt-12">
+            <div className="max-w-6xl mx-auto px-6 py-6">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p className="text-sm text-gray-500">
+                  © {new Date().getFullYear()} {siteConfig.name}. All rights
+                  reserved.
                 </p>
+                <Links />
               </div>
-            </footer>
-          </div>
+            </div>
+          </footer>
         </Providers>
       </body>
     </html>

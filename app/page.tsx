@@ -1,223 +1,288 @@
 "use client";
 
 import { Link } from "@nextui-org/link";
-
 import { siteConfig } from "@/config/site";
-
-import "@fortawesome/fontawesome-svg-core/styles.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import { Card, CardBody, CardFooter, CardHeader } from "@nextui-org/card";
+import { Card, CardBody } from "@nextui-org/card";
 import { Image } from "@nextui-org/image";
 import { Button } from "@nextui-org/button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faEnvelope,
-  faLink,
-  faMobileAlt,
+  faArrowRight,
+  faCode,
+  faBriefcase,
+  faLayerGroup,
 } from "@fortawesome/free-solid-svg-icons";
-import { Chip } from "@nextui-org/chip";
-config.autoAddCss = false;
+import { motion } from "framer-motion";
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 },
+};
 
 export default function Home() {
+  const featuredProjects = siteConfig.projects.slice(0, 3);
+  const recentExperience = siteConfig.timeline.slice(0, 3);
+
   return (
-    <div className="md:mx-5">
-      <Card className="md:p-10 p-5">
-        <CardBody>
-          <div className="flex md:flex-row flex-col-reverse items-center justify-between">
-            <div>
-              <h1 className="text-5xl font-bold mb-2">
-                Hi I'm {siteConfig.name}
-              </h1>
-              <p className="text-gray-400 font-bold text-xl">
-                aka {siteConfig.alias}
-              </p>
-
-              <p className="text-tiny text-gray-500 my-5 md:w-2/3">
-                {siteConfig.description}
-              </p>
-            </div>
-
-            <Image src={siteConfig.icon} className="md:mb-0 mb-10" />
-          </div>
-        </CardBody>
-      </Card>
-
-      <div className="my-8"></div>
-
-      <div className="flex  md:flex-row flex-col items-center">
-        <Card className="md:w-1/2 p-5 ">
-          <CardHeader>ABOUT</CardHeader>
-          <CardBody>
-            <h2 className="font-bold">{siteConfig.intro}</h2>
-            <p className="text-tiny text-gray-400 my-2">{siteConfig.about}</p>
-          </CardBody>
-        </Card>
-
-        <div className="md:w-1/2">
-          <Card className="p-5 md:m-5 md:mt-0 mt-3">
-            <CardHeader>SKILLS</CardHeader>
-            <CardBody>
-              <p className="text-tiny mb-5 text-gray-400">
-                {siteConfig.skills.heading}
-              </p>
-
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center mb-2">
-                  {siteConfig.skills.tech.map((e, i) => (
-                    <Image
-                      src={`/${e}.png`}
-                      key={i}
-                      className="w-8 h-8 mx-1 object-fill"
-                    />
-                  ))}
-                </div>
-
-                <div className="flex items-center">
-                  {siteConfig.os.map((e, i) => (
-                    <Image
-                      src={`/${e}.png`}
-                      key={i}
-                      className="w-8 h-8 mx-1 object-fill"
-                    />
-                  ))}
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-        </div>
-      </div>
-
-      <div className="my-8"></div>
-
-      <h2 className="text-xl font-bold uppercase mb-2">Projects</h2>
-      <div className="overflow-x-auto mt-4 mb-12 scrollbar-hide">
-        <div className="flex space-x-4">
-          {siteConfig.projects.map((p, i) => (
-            <Card
-              key={i}
-              isFooterBlurred
-              className="md:min-w-[300px] md:h-[300px] min-w-[200px] h-[200px] col-span-12 sm:col-span-7"
-            >
-              <CardHeader className="absolute z-10 flex-col items-start bg-black/50">
-                <p>
-                  {p.tech.map((e, i) => (
-                    <Chip
-                      key={i}
-                      size="sm"
-                      className="text-[8px] uppercase mr-1"
-                    >
-                      {e}
-                    </Chip>
-                  ))}
-                </p>
-              </CardHeader>
-
-              <Image
-                removeWrapper
-                className="z-0 w-full h-full object-fill"
-                src={p.img}
-              />
-
-              <CardFooter className="absolute bg-black/40 bottom-0 z-10 border-t-1 border-default-600 dark:border-default-100">
-                <div className="flex flex-grow gap-2 items-center">
-                  <Image
-                    className="rounded-full w-10 h-10 bg-black"
-                    src={p.img}
-                  />
-                  <div className="flex flex-col">
-                    <p className="text-tiny text-white/60">{p.name}</p>
-                    <p className="text-tiny text-white/60"></p>
-                  </div>
-                </div>
-
-                <Link href={p.url} target="_blank">
-                  <Button radius="full" size="sm" isIconOnly>
-                    <FontAwesomeIcon icon={faLink} />
-                  </Button>
-                </Link>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-4 mb-8 flex flex-col items-center justify-center">
-        <div className="flex flex-col items-center justify-center md:w-1/2">
-          <h1 className="text-xl font-bold">Work Experience</h1>
-          <p className="text-gray-400 text-sm text-center ">
-            Here's a glimpse of my working experience over the years staring
-            from the very basics to where I'm right now.
-          </p>
-        </div>
-
-        <div className="md:grid grid-cols-4 gap-2 mt-5">
-          {siteConfig.timeline.map((e, i) => (
-            <Card key={i} className="md:my-0 my-2">
-              <CardHeader>
-                <div>
-                  <p className="text-small">{e.title}</p>
-                  <p className="text-tiny text-gray-400">{e.subtitle}</p>
-                </div>
-              </CardHeader>
-              <CardBody>
-                <p className="text-xs text-gray-300">{e.desc}</p>
-              </CardBody>
-              <CardFooter className="text-xs justify-end">{e.date}</CardFooter>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      <div className="mb-12">
-        <Card className="md:p-5">
-          <CardHeader className="flex flex-col items-center justify-center mb-3">
-            <h1 className="text-2xl font-bold">Reach out to me</h1>
-
-            <p className="text-sm text-center text-gray-400">
-              Reach out to me to know more about my areas of work, or you can
-              reach out to me for work related queries.
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-6 py-16 md:py-24">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="flex flex-col md:flex-row items-center gap-12"
+        >
+          <motion.div
+            variants={item}
+            className="flex-1 text-center md:text-left"
+          >
+            <p className="text-accent text-sm font-medium mb-3">Hello, I'm</p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3">
+              {siteConfig.name}
+            </h1>
+            <p className="text-xl text-gray-400 mb-6">{siteConfig.alias}</p>
+            <p className="text-gray-400 leading-relaxed mb-8 max-w-xl">
+              {siteConfig.description}
             </p>
-          </CardHeader>
+            <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+              <Button
+                as={Link}
+                href="/projects"
+                color="primary"
+                size="lg"
+                className="font-medium"
+              >
+                View My Work
+                <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
+              </Button>
+              <Button
+                as={Link}
+                href="/contact"
+                variant="bordered"
+                size="lg"
+                className="border-gray-600 text-gray-300"
+              >
+                Get In Touch
+              </Button>
+            </div>
+          </motion.div>
 
-          <CardBody>
-            <div className="flex items-center justify-evenly">
-              <div className="flex flex-col">
-                <div className="flex items-center">
-                  <FontAwesomeIcon
-                    icon={faMobileAlt}
-                    className="p-4 text-2xl bg-gray-800 rounded-lg mx-3"
+          <motion.div variants={item} className="shrink-0">
+            <div className="relative">
+              <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden border-2 border-gray-700">
+                <Image
+                  src={siteConfig.icon}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Decorative elements */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-accent/20 rounded-full blur-xl" />
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-purple-500/20 rounded-full blur-xl" />
+            </div>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* Quick Stats */}
+      <section className="border-y border-gray-800 bg-gray-900/30">
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { label: "Years Experience", value: "7+" },
+              { label: "Projects Built", value: "10+" },
+              { label: "Companies Worked", value: "5+" },
+              { label: "Tech Stack", value: "15+" },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <p className="text-3xl font-bold text-white">{stat.value}</p>
+                <p className="text-sm text-gray-500">{stat.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-semibold text-white">
+            Featured Projects
+          </h2>
+          <Button
+            as={Link}
+            href="/projects"
+            variant="light"
+            size="sm"
+            className="text-accent"
+          >
+            View All <FontAwesomeIcon icon={faArrowRight} className="ml-1" />
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProjects.map((project, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <Card
+                isPressable
+                className="proj-card"
+                onPress={() => window.open(project.url, "_blank")}
+              >
+                <div className="h-40 overflow-hidden rounded-t-lg flex items-center justify-center bg-gray-800/50">
+                  <Image
+                    removeWrapper
+                    className="max-h-full max-w-full object-contain p-3 rounded-xl"
+                    src={project.img}
                   />
-
-                  <div>
-                    {siteConfig.contact.phone.map((e, i) => (
-                      <a href={`tel:${e}`} key={i}>
-                        <p className="md:text-medium text-sm"> +91 {e}</p>
-                      </a>
+                </div>
+                <CardBody className="p-4">
+                  <h3 className="text-lg font-medium text-white mb-2">
+                    {project.name}
+                  </h3>
+                  <p className="text-sm text-gray-500 line-clamp-2 mb-3">
+                    {project.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {project.tech.slice(0, 3).map((t, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[10px] px-2 py-0.5 bg-gray-800 text-gray-400 rounded"
+                      >
+                        {t}
+                      </span>
                     ))}
                   </div>
-                </div>
+                </CardBody>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-                <div className="my-2"></div>
+      {/* Recent Experience */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-semibold text-white">
+            Recent Experience
+          </h2>
+          <Button
+            as={Link}
+            href="/experience"
+            variant="light"
+            size="sm"
+            className="text-accent"
+          >
+            View All <FontAwesomeIcon icon={faArrowRight} className="ml-1" />
+          </Button>
+        </div>
+        <div className="space-y-4">
+          {recentExperience.map((exp, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <Card className="pro-card">
+                <CardBody className="p-5">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-1">
+                        <h3 className="text-base font-medium text-white">
+                          {exp.title}
+                        </h3>
+                        <span className="text-xs px-2 py-0.5 bg-accent/20 text-accent rounded">
+                          {exp.date}
+                        </span>
+                      </div>
+                      <p className="text-sm text-accent mb-2">{exp.subtitle}</p>
+                      <p className="text-sm text-gray-500">{exp.desc}</p>
+                    </div>
+                  </div>
+                </CardBody>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-                <div className="flex items-center">
-                  <FontAwesomeIcon
-                    icon={faEnvelope}
-                    className="p-3 text-2xl bg-gray-800 rounded-lg mx-3"
-                  />
+      {/* Tech Stack Preview */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-semibold text-white">Tech I Use</h2>
+          <Button
+            as={Link}
+            href="/skills"
+            variant="light"
+            size="sm"
+            className="text-accent"
+          >
+            See All <FontAwesomeIcon icon={faArrowRight} className="ml-1" />
+          </Button>
+        </div>
+        <div className="flex flex-wrap gap-4 justify-center">
+          {siteConfig.skills.tech.slice(0, 8).map((tech, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.05 }}
+              viewport={{ once: true }}
+              className="flex flex-col items-center gap-2 p-4 pro-card min-w-[80px]"
+            >
+              <Image
+                src={`/${tech}.png`}
+                className="w-10 h-10 object-contain"
+              />
+              <span className="text-xs text-gray-400 capitalize">{tech}</span>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-                  <a href={`mailto:${siteConfig.contact.email}`}>
-                    <p className="md:text-medium text-sm">
-                      {siteConfig.contact.email}
-                    </p>
-                  </a>
-                </div>
-              </div>
-
-              <Image src={siteConfig.icon} className="md:block hidden" />
-            </div>
+      {/* CTA Section */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <Card className="pro-card bg-gradient-to-r from-gray-900 to-gray-800">
+          <CardBody className="p-10 text-center">
+            <h2 className="text-2xl font-bold text-white mb-4">
+              Let's Work Together
+            </h2>
+            <p className="text-gray-400 mb-6 max-w-lg mx-auto">
+              I'm always open to discussing new projects, creative ideas, or
+              opportunities to be part of your vision.
+            </p>
+            <Button
+              as={Link}
+              href="/contact"
+              size="lg"
+              className="bg-accent text-white font-medium"
+            >
+              Get In Touch
+            </Button>
           </CardBody>
         </Card>
-      </div>
+      </section>
     </div>
   );
 }

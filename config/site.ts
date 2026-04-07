@@ -77,6 +77,13 @@ export const siteConfig = {
   os: ["android", "apple", "linux"],
   projects: [
     {
+      url: "https://bharatparts.web.app/",
+      name: "Bharat Parts",
+      img: "/bharatparts.png",
+      desc: "Auto parts e-commerce platform for wholesale and retail customers with inventory management.",
+      tech: ["flutter", "firebase", "dart"],
+    },
+    {
       url: "https://www.safetrax.in/",
       name: "Safetrax",
       img: "/safetrax.jpg",
