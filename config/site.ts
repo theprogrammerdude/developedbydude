@@ -77,11 +77,18 @@ export const siteConfig = {
   os: ["android", "apple", "linux"],
   projects: [
     {
+      url: "https://linkdotyou.web.app/",
+      name: "Link.You",
+      img: "/link.you.png",
+      desc: "A place to contain all your links, vcard and digital portfolio",
+      tech: ["react", "firebase", "typescript"],
+    },
+    {
       url: "https://bharatparts.web.app/",
       name: "Bharat Parts",
       img: "/bharatparts.png",
       desc: "Auto parts e-commerce platform for wholesale and retail customers with inventory management.",
-      tech: ["flutter", "firebase", "dart"],
+      tech: ["react", "supabase"],
     },
     {
       url: "https://www.safetrax.in/",
