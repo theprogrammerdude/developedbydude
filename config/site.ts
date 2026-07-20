@@ -80,7 +80,7 @@ export const siteConfig = {
       url: "https://apihog.gt.tc/",
       name: "APIHog",
       img: "/apihog.png",
-      desc: "APIHog - Ai enabled API testing platform",
+      desc: "APIHog - Ai enabled API testing platform, a place to test apis, upload api collections, extract codes to be used in flutter, android, ios, and web platforms",
       tech: ["react"],
     },
     {
