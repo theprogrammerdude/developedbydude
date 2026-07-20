@@ -77,11 +77,25 @@ export const siteConfig = {
   os: ["android", "apple", "linux"],
   projects: [
     {
+      url: "https://apihog.gt.tc/",
+      name: "APIHog",
+      img: "/apihog.png",
+      desc: "APIHog - Ai enabled API testing platform",
+      tech: ["react"],
+    },
+    {
       url: "https://linkdotyou.web.app/",
       name: "Link.You",
       img: "/link.you.png",
       desc: "A place to contain all your links, vcard and digital portfolio",
       tech: ["react", "firebase", "typescript"],
+    },
+    {
+      url: "https://1notez.gt.tc/",
+      name: "1notez",
+      img: "/1notez.png",
+      desc: "1notez — A simple app for writing and saving notes online",
+      tech: ["react"],
     },
     {
       url: "https://bharatparts.web.app/",
@@ -104,20 +118,20 @@ export const siteConfig = {
       desc: "Worked as a Technical leader for Care Health Insurance for Faveo+ and InstaBiz applications on both android and ios.",
       tech: ["android", "ios", "react native"],
     },
-    {
-      url: "https://nearbyyme.web.app/",
-      name: "Near by me",
-      img: "/nearby.png",
-      desc: "An open source personal project to display essential amenities within a certain radius of the user's current location.",
-      tech: [
-        "react",
-        "tailwind",
-        "leaflet maps",
-        "geolocation",
-        "nominatim api",
-        "overpass api",
-      ],
-    },
+    // {
+    //   url: "https://nearbyyme.web.app/",
+    //   name: "Near by me",
+    //   img: "/nearby.png",
+    //   desc: "An open source personal project to display essential amenities within a certain radius of the user's current location.",
+    //   tech: [
+    //     "react",
+    //     "tailwind",
+    //     "leaflet maps",
+    //     "geolocation",
+    //     "nominatim api",
+    //     "overpass api",
+    //   ],
+    // },
     {
       url: "https://thehen.io/",
       name: "The Hen",
@@ -153,13 +167,13 @@ export const siteConfig = {
     //   desc: "Crypto Future Trade is an online crytpocurrency trading platform, having an international userbase.",
     //   tech: ["flutter", "firebase"],
     // },
-    {
-      url: "https://blackjack-js-three.vercel.app/blackjack.html",
-      name: "blackjack",
-      img: "/blackjack.png",
-      desc: "Balckjack game made to test out general technology skills made in absolute vanilla everthing.",
-      tech: ["html", "css", "js"],
-    },
+    // {
+    //   url: "https://blackjack-js-three.vercel.app/blackjack.html",
+    //   name: "blackjack",
+    //   img: "/blackjack.png",
+    //   desc: "Balckjack game made to test out general technology skills made in absolute vanilla everthing.",
+    //   tech: ["html", "css", "js"],
+    // },
     {
       url: "http://cartizoindia.com/",
       name: "cartizo india",
