@@ -77,7 +77,7 @@ export const siteConfig = {
   os: ["android", "apple", "linux"],
   projects: [
     {
-      url: "https://apihog.gt.tc/",
+      url: "https://apihog.in/",
       name: "APIHog",
       img: "/apihog.png",
       desc: "APIHog - Ai enabled API testing platform, a place to test apis, upload api collections, extract codes to be used in flutter, android, ios, and web platforms",
@@ -91,7 +91,7 @@ export const siteConfig = {
       tech: ["react", "firebase", "typescript"],
     },
     {
-      url: "https://1notez.gt.tc/",
+      url: "https://1notez.vercel.app/",
       name: "1notez",
       img: "/1notez.png",
       desc: "1notez — A simple app for writing and saving notes online",
