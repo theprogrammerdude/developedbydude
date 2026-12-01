@@ -84,6 +84,13 @@ export const siteConfig = {
       tech: ["react"],
     },
     {
+      url: "https://prov3it.web.app/",
+      name: "ProveIt",
+      img: "/proveit.png",
+      desc: "Prove It helps businesses collect, manage, and showcase customer testimonials to build trust and win more customers.",
+      tech: ["react", "firebase"],
+    },
+    {
       url: "https://linkdotyou.web.app/",
       name: "Link.You",
       img: "/link.you.png",
